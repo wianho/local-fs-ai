@@ -1,0 +1,68 @@
+andle@andlemacbookair aichat % aichat
+Welcome to aichat 0.30.0
+Type ".help" for additional help.
+> Read LOCAL_LLM_SETUP.md and summarize it
+Call fs_cat {"path":"LOCAL_LLM_SETUP.md"}
+The README file for LOCAL_LLM_SETUP.md is a comprehensive guide on setting up a local AI model with filesystem access capabilities. 
+
+To set this up, you need:
+
+1. **Hardware Requirements**: 
+   - MacBook Air M4
+   - 16GB RAM
+   - macOS (tested on Sequoia)
+   - Storage: approximately 16 GB for all three models
+
+2. **Software Tools**:
+   - Homebrew installed
+   - AIChat(LLM CLI tool)
+
+Installation Steps:
+
+1. Install AIChat using ``
+   Verify the installation by typing `aichat --version`
+
+2. Install Ollama as a background service using ``
+   Verify if Ollama is running by typing `ollama list`
+
+3. Pull down the desired models: 
+   - Download Llama 3.2, Qwen 2.5 Coder and DeepSeek Coder V2
+   - Model sizes: 
+     - **Llama** (2 GB) - Best for Filesystem operations & Patching.
+     - **Qwen 2.5-Coder** (4.7 GB)
+         - Good for coding tasks.
+     - **DeepSeek Coder V2** (8.9 GB)
+         - Best for advanced coding
+   Ensure models are downloaded using `ollama list`
+
+4. Configure AIChat for Ollama:
+   Create a config file at `~/Library/Application \  Support/aichat/config.yaml`
+   Include details like the model name, enable function calling and the mapping tools
+
+Installation steps for filesystem access:
+
+1. **Install required tools**: install argc & jq using ``
+2. Clone and set up llm-functions:
+   Navigate to `~/` 
+   Clone `https://github.com/sigoden/llm-functions.git`
+   Navigate to `~/llm-functions`
+
+3. **Configure Tools**:
+   Create a tools txt file with the names of required functions
+   Include details like **fs_cat.sh**, **fs_ls.sh**, **fs_mkdir.sh**, **fs_patch.sh**, **fs_rm.sh**, **fs_write.sh**
+
+4. Build Functions using `cd ./~/llm-functions` and then run(argc(build)`
+
+5. Link Tools to AIChat (`argc link-to-aichat`)
+6. **Test Setup**: 
+   Test the chat interface with basic queries
+   Interact via interactive mode for simple functionality.
+   Use tools like **fs_cat, fs_ls**
+
+
+**Tools included in LOCAL_LLM_SETUP.md:
+
+-   List files by name (`fs_cat`)
+-   List files by type (`fs_ls`)
+
+These are used for file-system operations. Note: You can extend with additional tool names as per the requirements
